@@ -1,0 +1,4 @@
+.env
+.vidgen/
+.claude/skills/*/refs/
+*.mp4

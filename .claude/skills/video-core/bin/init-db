@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# init-db — create the SQLite ledger if it doesn't exist, idempotent.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+python3 -c "
+import sys; sys.path.insert(0, '$HERE')
+from vidgen import db
+db().close()
+print('ledger ready at', '${VIDGEN_DB:-$HOME/.local/share/vidgen/jobs.db}')
+"
